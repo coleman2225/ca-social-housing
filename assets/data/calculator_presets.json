@@ -1,0 +1,1806 @@
+{
+  "meta": {
+    "name": "Social housing pro forma calculator presets",
+    "version": "0.2-draft",
+    "prepared": "2026-11-29",
+    "disclaimer": "Illustrative, not underwriting. Values with status 'placeholder' have no direct source and must be labeled in the UI.",
+    "status_values": {
+      "sourced": "taken directly from the cited source",
+      "derived": "calculated from a cited source by a stated method",
+      "calibrated": "back-solved so the model reproduces a cited benchmark (Terner 2023 return on cost)",
+      "placeholder": "judgment value, proxy or unverified; label in UI"
+    },
+    "companion_spec": "drafts/14_calculator_spec.md",
+    "qa_note": "qa_reference_outputs are computed with the formulas in 14_calculator_spec.md section 3 and the defaults below. They test implementation correctness; they are not published findings.",
+    "calibration": {
+      "date": "2026-11-30",
+      "method": "Unit sizes from Terner building area; opex back-solved against Terner Figure 7 ROC; labor allowance switched to Terner's $30/gross sf",
+      "check_roc_calc_vs_terner": {
+        "east_bay": [
+          5.05,
+          4.78
+        ],
+        "south_bay": [
+          4.36,
+          4.72
+        ],
+        "sacramento": [
+          4.14,
+          4.68
+        ],
+        "los_angeles": [
+          5.06,
+          5.12
+        ]
+      }
+    },
+    "updated": "2026-11-30",
+    "factcheck": "Phase 5 fact-check Nov 30, 2026: HUD FY2026 FMRs confirmed from the HUD USER schedule; TCAC method checked against the official CTCAC 2026 rent table (within $1 in all eight counties); utility allowance and permanent rate remain placeholders with sourced context."
+  },
+  "sources": {
+    "terner2023": {
+      "title": "Terner Center, Making It Pencil (Dec 2023)",
+      "url": "https://ternercenter.berkeley.edu/wp-content/uploads/2023/12/Making-It-Pencil-December-2023.pdf"
+    },
+    "hcd2026": {
+      "title": "HCD, Revised 2026 State Income Limits (June 23, 2026)",
+      "url": "https://www.hcd.ca.gov/sites/default/files/docs/grants-and-funding/income-limits-2026.pdf"
+    },
+    "smc2026": {
+      "title": "San Mateo County, 2026 Income Limits and Rents (eff. 6/1/2026)",
+      "url": "https://www.smcgov.org/media/159764/download"
+    },
+    "fr_la_fmr": {
+      "title": "Federal Register, revised FY2026 FMR, Los Angeles (Apr 21, 2026)",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-21/html/2026-07741.htm"
+    },
+    "calhfa_mip": {
+      "title": "CalHFA 2026 MIP Quick Resource Guide (rev. 8/20/2026)",
+      "url": "https://www.calhfa.ca.gov/multifamily/mixedincome/forms/mip-2026-quick-resource.pdf"
+    },
+    "northmarq": {
+      "title": "Northmarq Rates & Spreads (Nov 18, 2026)",
+      "url": "https://www.northmarq.com/insights/rates-spreads"
+    },
+    "greystone": {
+      "title": "Greystone Affordable Rates (Aug 11, 2026)",
+      "url": "https://www.greystone.com/wp-content/uploads/2026/08/Affordable-Rates_2026.08.11.pdf"
+    },
+    "sdhc_proforma": {
+      "title": "San Diego Housing Commission pro forma (2026), DSCR 1.15",
+      "url": "https://sdhc.org/wp-content/uploads/2026/05/HAR26-005-ATT-3-Developers-Proforma.pdf"
+    },
+    "cbre_globest": {
+      "title": "GlobeSt on CBRE H2 2025 cap rates",
+      "url": "https://www.globest.com/amp/2026/02/11/investors-call-the-top-on-yields-as-cap-rates-plateau/"
+    },
+    "ctcac_opex": {
+      "title": "CTCAC 2022 Operating Expense Minimums",
+      "url": "https://www.treasurer.ca.gov/ctcac/2022/2022-operating-expense-minimums.pdf"
+    },
+    "terner_psh": {
+      "title": "Terner PSH paper (June 2023), Bay Area LIHTC opex $13,748",
+      "url": "https://ternercenter.berkeley.edu/wp-content/uploads/2023/06/PSH-Paper-Final-June-2023.pdf"
+    },
+    "terner_pw": {
+      "title": "Terner, LIHTC Construction Costs: An Analysis of Prevailing Wages (Aug 2024)",
+      "url": "https://ternercenter.berkeley.edu/wp-content/uploads/2024/08/Low-Income-Housing-Tax-Credit-Construction-Costs-An-Analysis-of-Prevailing-Wages-August-2024.pdf"
+    },
+    "hoc_packet": {
+      "title": "Montgomery County Council PHP packet, HOC presentation (Feb 12, 2024)",
+      "url": "https://montgomerycountymd.granicus.com/MetaViewer.php?view_id=169&event_id=16048&meta_id=171683"
+    },
+    "hoc_hillandale": {
+      "title": "HOC Hillandale Gateway release (HPF about 35% of cost, search summary)",
+      "url": "https://www.hocmc.org/news/housing-opportunities-commission-of-montgomery-county-closes-hillandale-gateway-financing-fully-funding-second-hpf-transaction-and-hocs-first-passive-house-zero-net-energy-buildings/"
+    },
+    "boe_ab1294": {
+      "title": "BOE analysis of AB 1294 (July 8, 2026)",
+      "url": "https://www.boe.ca.gov/legdiv/pdf/1294ab061526rd.pdf"
+    },
+    "ctcac_rent_memo": {
+      "title": "CTCAC 2026 Rent and Income Limit Memo",
+      "url": "https://www.treasurer.ca.gov/sites/default/files/ctcac/2026%20-%20Rent%20and%20Income%20Limit%20Memo.pdf"
+    },
+    "hs50053": {
+      "title": "Cal. H&S Code 50053",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=50053"
+    },
+    "research05": {
+      "title": "Phase 3 research note 05_proforma_and_capital_sources.md (researcher derivation or judgment)",
+      "url": "research_notes/Social housing phase 3 follow up/05_proforma_and_capital_sources.md"
+    },
+    "research06": {
+      "title": "Phase 1 research note 06_legal_tools_and_financing.md",
+      "url": "research_notes/California social housing research/06_legal_tools_and_financing.md"
+    },
+    "apartmentlist_la": {
+      "title": "Apartment List, Los Angeles rent report (Nov 2026)",
+      "url": "https://www.apartmentlist.com/rent-report/ca/los-angeles"
+    },
+    "terner2023_mip_text": {
+      "title": "Terner Center, Making It Pencil (Dec 2023): Table 1 building size 122,364 sf incl. 1,500 sf retail; p.11 'Our project does not assume prevailing wage, which can add $30 per square foot'; Figure 7 ROC East Bay 4.78, South Bay 4.72, Sacramento 4.68, LA 5.12; 6% perm rate, DSCR 1.3, 55% LTC",
+      "url": "https://ternercenter.berkeley.edu/wp-content/uploads/2023/12/Making-It-Pencil-December-2023.pdf"
+    },
+    "kidder_la_3q26": {
+      "title": "Kidder Mathews, Los Angeles Multifamily Market Report 3Q 2026: average $281,576 per unit",
+      "url": "https://kidder.com/market-reports/los-angeles-multifamily-market-report/"
+    },
+    "hacla_emerald": {
+      "title": "Commercial Observer, Oct 2025: HACLA buys 154-unit Emerald Apartments for about $50M (~$322,665/unit), ~25% set aside at 30-50% AMI, refinance planned 2026",
+      "url": "https://commercialobserver.com/2025/10/hacla-dtla-apartments-affordable/"
+    },
+    "matthews_sac_3q26": {
+      "title": "Matthews, Sacramento Multifamily Q3 2026: about $210K per unit, ~5.76% average cap rate",
+      "url": "https://matthews.com/insights/sacramento-multifamily-q3-2026"
+    },
+    "visintainer_cv_2026": {
+      "title": "Visintainer Group, Mid-Year 2026 Central Valley Multifamily: Fresno median $119,577 per unit (6 closings)",
+      "url": "https://visintainergroup.com/mid-year-2026-there-is-no-one-central-valley-multifamily-market/"
+    },
+    "costar_san_mateo_sale": {
+      "title": "CoStar: San Mateo apartment building sale at about $483,824 per unit (date not confirmed)",
+      "url": "https://www.costar.com/article/1231486818/san-mateo-california-apartment-building-changes-hands"
+    },
+    "seattle_elara": {
+      "title": "The Urbanist: Seattle Social Housing Developer acquires Elara at the Market (~150 units, ~$60M)",
+      "url": "https://www.theurbanist.org/seattle-social-housing-developer-acquires-first-building-near-pike-place-market/"
+    },
+    "hcd2026_note": {
+      "title": "HCD Revised 2026 State Income Limits (June 23, 2026): San Francisco and San Mateo share one HUD metro area and identical limits; San Diego VLI (4-person $87,450) is about 67% of AMI",
+      "url": "https://www.hcd.ca.gov/sites/default/files/docs/grants-and-funding/income-limits-2026.pdf"
+    },
+    "oha_ps2026": {
+      "title": "Oakland Housing Authority, 2026 Voucher Payment Standards (eff. Nov 1, 2025), set at 100% of HUD's published FMRs for Alameda County: $2,142 / $2,385 / $2,912",
+      "url": "https://www.oakha.org/wp-content/uploads/2025/11/OHA-2026-VOUCHER-PAYMENT-STANDARDS-1.pdf"
+    },
+    "sf_controller_2026": {
+      "title": "SF Controller, Inclusionary Housing: Triennial Review of Economic Feasibility, 2026 (Apr 30, corrected May 19, 2026; Century Urban): rental prototypes A (5-story Type V) and B (8-story Type III) total hard and soft cost excl. land $729,700 and $736,700 per home ($619 and $632 per gsf); high-rises $857,700-918,700; market rents $5.22 and $5.65/sf; land about $68,000 per home; prevailing-wage treatment not stated",
+      "url": "https://media.api.sf.gov/documents/Triennial_Economic_Feasibilty_Report_2026.final.pdf"
+    },
+    "sf_bla_2026": {
+      "title": "SF Budget and Legislative Analyst, Funding and Incentivizing Affordable Housing in San Francisco (June 5, 2026): average cost to build an affordable home in SF as of 2024 was $954,127 (citing MOHCD)",
+      "url": "https://media.api.sf.gov/documents/BLA_Financing_Affordable_Housing_060526.pdf"
+    },
+    "bahfa_pipeline_2024": {
+      "title": "BAHFA and Enterprise, Bay Area Affordable Housing Pipeline (May 2024), Exhibit 4: average total development cost per affordable home, Bay Area $817,000 (lowest-cost quartile $530,000); Alameda $825,000; San Francisco $873,000; San Mateo $874,000; Santa Clara $868,000",
+      "url": "https://es.mtc.ca.gov/sites/default/files/documents/2024-08/Bay_Area_Affordable_Housing_Pipeline_Final_05062024.pdf"
+    },
+    "sdhc_bae_2025": {
+      "title": "SDHC / BAE, Affordable Housing Cost Study (Apr 17, 2025): City of San Diego LIHTC new construction averaged $586,525 per home in 2023 (CTCAC applications); land and acquisition about $45,768 per home (2017-2023); projects 'approaching or exceeding $1 million' possible",
+      "url": "https://sdhc.org/wp-content/uploads/2025/04/Att-1_Affordable-Housing-Cost-Study-4.17.25.pdf"
+    },
+    "sfstandard_2026": {
+      "title": "SF Standard (Oct 31, 2026): developer quote 'It costs $1 million to build a generic two-bedroom apartment'; SF hard costs estimated at $500-600 per sq ft",
+      "url": "https://sfstandard.com/2026/10/31/san-francisco-housing-construction-math/"
+    },
+    "matthews_sf_3q26": {
+      "title": "Matthews, San Francisco Multifamily Q3 2026 (Nov 9, 2026): about $447k per unit, 4.79% average cap rate",
+      "url": "https://www.matthews.com/insights/san-francisco-multifamily-q3-2026"
+    },
+    "matthews_sj_3q26": {
+      "title": "Matthews, San Jose Multifamily Q3 2026 (Nov 9, 2026): about $421k per unit, 4.99% average cap rate",
+      "url": "https://www.matthews.com/insights/san-jose-multifamily-q3-2026"
+    },
+    "matthews_sd_3q26": {
+      "title": "Matthews, San Diego Multifamily Q3 2026 (Nov 9, 2026): about $362k per unit, 4.92% average cap rate, average rent $2,794",
+      "url": "https://www.matthews.com/insights/san-diego-multifamily-q3-2026"
+    },
+    "lee_eastbay_1q26": {
+      "title": "Lee & Associates, East Bay Multifamily Q1 2026: average sale price $374,231 per unit, cap rate 5.1%",
+      "url": "https://www.lee-associates.com/wp-content/uploads/2026/04/2026-Q1-East-Bay-CA-Multifamily.pdf"
+    },
+    "kidder_bayarea_3q26": {
+      "title": "Kidder Mathews, Bay Area Multifamily 3Q 2026 (CoStar data): average sale price $387,409 per unit, cap rate 5.9%; large newer-building trades $545k-826k per unit",
+      "url": "https://kidder.com/wp-content/uploads/market_report/multifamily-market-research-san-francisco-2026-3q.pdf"
+    },
+    "kidder_sd_3q26": {
+      "title": "Kidder Mathews, San Diego Multifamily 3Q 2026 (CoStar data): average sale price $271,747 per unit, cap rate 4.9%; BRIDGE Housing bought Skyline Apts (128 units) for $40.5M ($316,406 per unit)",
+      "url": "https://kidder.com/wp-content/uploads/market_report/multifamily-market-research-san-diego-2026-3q.pdf"
+    },
+    "northmarq_sd_2q26": {
+      "title": "Northmarq, San Diego Market Insights Q2 2026: downtown Class A asking rent $3,074/month; median sale price $415,000 per unit YTD; average cap rate 4.7%",
+      "url": "https://www.northmarq.com/sites/default/files/docs/NMMarketInsights-Q22026-San-Diego.pdf"
+    },
+    "axios_sd_size": {
+      "title": "Axios San Diego (Aug 27, 2026), citing Yardi Matrix/RentCafe: new San Diego apartments average 827 sq ft",
+      "url": "https://www.axios.com/local/san-diego/2026/08/27/san-diego-apartment-size-827-square-feet-rent-up-70-percent"
+    },
+    "cbre_bayarea_3q26": {
+      "title": "CBRE, Bay Area Multifamily Figures Q3 2026: SF average rent $4,180 (+15.4% YoY); Silicon Valley $3,661 (+8.6%)",
+      "url": "https://www.cbre.com/insights/figures/bay-area-multifamily-figures-q3-2026"
+    },
+    "hud_fmr_fy2026": {
+      "title": "HUD USER, FY2026 Schedule of Metropolitan and Non-Metropolitan Fair Market Rents (final; areas marked + require Small Area FMRs for HCV). California: Fresno HMFA $1,347/$1,355/$1,664; Sacramento--Roseville--Arden-Arcade HMFA $1,748/$1,832/$2,255; San Jose-Sunnyvale-Santa Clara HMFA $2,621/$2,982/$3,483; San Diego-Chula Vista-Carlsbad MSA $2,288/$2,459/$3,001; San Francisco HMFA $2,485/$2,977/$3,604; Oakland-Fremont HMFA $2,142/$2,385/$2,912 (0BR/1BR/2BR). None of these four was revised by the Apr 21, 2026 Federal Register notice (only Los Angeles, Napa, San Luis Obispo in CA)",
+      "url": "https://www.huduser.gov/portal/datasets/fmr/fmr2026/FY2026_FMR_Schedule.pdf"
+    },
+    "hud_fmr_fy2027": {
+      "title": "HUD USER, FY2027 FMR Schedule (effective Oct 1, 2026). Not used in presets (calculator uses FY2026); listed for the owner. 0BR/1BR/2BR: SF HMFA $2,574/$3,003/$3,697; San Jose $2,458/$2,778/$3,272; Oakland-Fremont $2,088/$2,290/$2,805; Sacramento $1,742/$1,793/$2,201; Los Angeles $2,151/$2,402/$2,964; San Diego $2,192/$2,335/$2,823; Fresno $1,354/$1,363/$1,685",
+      "url": "https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY2027_FMR_Schedule.pdf"
+    },
+    "ctcac_rents_2026": {
+      "title": "CTCAC, 2026 Maximum MTSP Rents for LIHTC projects placed in service on or after 5/1/2026 (effective May 1, 2026). 50% gross rents 0BR/1BR/2BR: Alameda $1,485/$1,591/$1,910; Fresno $850/$910/$1,092; Los Angeles $1,457/$1,561/$1,873; Sacramento $1,150/$1,232/$1,478; San Diego $1,531/$1,640/$1,968; San Francisco and San Mateo $1,838/$1,970/$2,363; Santa Clara $1,798/$1,926/$2,312",
+      "url": "https://www.treasurer.ca.gov/sites/default/files/ctcac/2026%20Rent%20Limits%205-1-26%2B%20-%20ADA_0.pdf"
+    },
+    "hacsm_ua_2026": {
+      "title": "Housing Authority of the County of San Mateo, Utility Allowance Schedule, Multi-Family (Apartment/Condo/Duplex), eff. 5/1/2026 (HUD-52667)",
+      "url": "https://www.smcgov.org/media/158201/download"
+    },
+    "sfha_ua_2026": {
+      "title": "San Francisco Housing Authority, Utility Allowance Schedule (HCV), High Rise Apt (5+ units), eff. 1/1/2026 (HUD-52667)",
+      "url": "https://sfha.org/files/documents/Utility%20Allowance%20-%20HCV%202026.pdf"
+    },
+    "shra_ua_2025": {
+      "title": "Sacramento Housing and Redevelopment Agency, Utility Allowance Schedule, Energy Efficient Multi-Family, eff. 4/1/2025 (HUD-52667; latest posted)",
+      "url": "https://shra.org/wp-content/uploads/2025/04/Energy-Efficient-Multi-Family-Apartment-Townhouse-Duplex.pdf"
+    },
+    "sdhc_ua_2026": {
+      "title": "San Diego Housing Commission, Allowances for Tenant-Furnished Utilities, Apartment Buildings, eff. 4/1/2026 (HUD-52667)",
+      "url": "https://www.sdhc.org/wp-content/uploads/2022/Utility-Allowance-Chart.pdf"
+    },
+    "fresno_ua_2026": {
+      "title": "Fresno Housing, 2026 LIHTC Utility Allowance Schedule, Energy Efficient, Multi-Family Mid-Rise (5+ units), eff. 1/1/2026 (HUD-52667)",
+      "url": "https://fresnohousing.org/wp-content/uploads/2025/12/2026-LIHTC-Utility-Allowance-Schedule-Energy-Efficient.pdf"
+    },
+    "calhfa_sheridan_2026": {
+      "title": "CalHFA Multifamily Staff Report, Sheridan Apartments, Menlo Park (approved May 21, 2026): CalHFA tax-exempt 1st-lien permanent loan underwritten at 6.63% fixed, 17-year term, 40-year amortization (all-in rate of 6.59% incl. 3.31% spread locked Nov 19, 2025); term sheet prices off 15- or 30-year AAA MMD plus a 2.20-3.75% spread",
+      "url": "https://calhfa.ca.gov/multifamily/mixedincome/approved/20260521-Sheridan-Apartments.pdf"
+    },
+    "lee_fresno_3q26": {
+      "title": "Lee & Associates, Fresno Multifamily Market Overview Q3 2026: average sale price $156,000 per unit, cap rate 6.48%, average asking rent $1,505 per unit, vacancy 4.4%",
+      "url": "https://www.lee-associates.com/wp-content/uploads/2026/10/2026-Q3-Fresno-CA-Multifamily.pdf"
+    },
+    "northmarq_cv_2q26": {
+      "title": "Northmarq, Central Valley Market Insights Q2 2026: Q2 average cap rate 6.9% (range 5.7-7.8%; 2025 average 5.5%); Class A asking rent $2,127/month; YTD median sale price $105,000 per unit",
+      "url": "https://www.northmarq.com/sites/default/files/docs/NMMarket-Insights-Q22026-Central-Valley.pdf"
+    },
+    "terner_sim_2026": {
+      "title": "Terner Center, How Local Market Conditions Shape Housing Policy Outcomes: Comparing Denver, San Diego, and Tucson (May 2026): San Diego median development cost about $535,000 per unit for feasible (market-rate) projects, including land, construction, parking, fees and carrying costs; two-bedroom rents around $3,500/month",
+      "url": "https://ternercenter.berkeley.edu/wp-content/uploads/2026/05/HowLocalMarketConditionsShapePolicyOutcomes2026.pdf"
+    },
+    "alameda_iz_2026": {
+      "title": "Street Level Advisors for Alameda County, Financial Feasibility Analysis, Unincorporated Alameda County (DRAFT, July 2026): market-rate rental prototypes TDC $478,969 (3-story) and $565,816 (5-story) per unit; rents $2.94-3.24 per sq ft; neither feasible",
+      "url": "https://www.acgov.org/cda/planning/ahppolicies/documents/AC-Financial-Feasiblity-Analysis_july2026.pdf"
+    },
+    "ab1294_ch778": {
+      "title": "AB 1294 (Ch. 778, Stats. 2026; chaptered Sept. 29, 2026), Rev. & Tax. Code 214(h): partial welfare exemption equal to the value of units serving low- and moderate-income households (H&S 50093, up to 120% AMI) at H&S 50053 affordable rent, in new construction or commercial conversions completed 2027-2029 in Alameda County, Sacramento County and San Francisco; nonprofit (welfare-exemption) owners; 55-year restriction; initial rent below HUD Small Area FMR; 15 consecutive lien dates",
+      "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1294"
+    }
+  },
+  "common_defaults": {
+    "units": {
+      "value": 120,
+      "source": "terner2023",
+      "status": "sourced",
+      "note": "Terner prototype: 120 units"
+    },
+    "unit_mix": {
+      "value": {
+        "studio": 0.2,
+        "one_br": 0.5,
+        "two_br": 0.3
+      },
+      "source": "terner2023",
+      "status": "sourced",
+      "note": "24 studios / 60 1BR / 36 2BR"
+    },
+    "unit_size_sf": {
+      "value": {
+        "studio": 530,
+        "one_br": 765,
+        "two_br": 1060
+      },
+      "source": "terner2023_mip_text",
+      "status": "derived",
+      "note": "Calibrated 2026-11-30: Terner residential area (122,364 - 1,500 retail sf) x 80% net-to-gross efficiency (assumption) / 120 units = 806 sf average; industry 450/650/900 ratios scaled to that average"
+    },
+    "household_size_hs": {
+      "value": {
+        "studio": 1,
+        "one_br": 2,
+        "two_br": 3
+      },
+      "source": "hs50053",
+      "status": "sourced",
+      "note": "H&S method: bedrooms + 1"
+    },
+    "household_size_tcac": {
+      "value": {
+        "studio": 1,
+        "one_br": 1.5,
+        "two_br": 3
+      },
+      "source": "ctcac_rent_memo",
+      "status": "sourced",
+      "note": "TCAC method: 1.5 persons per bedroom (studio = 1); 1BR = average of 1- and 2-person limits. Checked Nov 30, 2026 against the official CTCAC 2026 MTSP rent table (projects placed in service on or after 5/1/2026) for all eight counties at 30-80% AMI: the approximation is within $1 everywhere (CTCAC rounds down), so no official rent table override is needed.",
+      "check_source": "ctcac_rents_2026"
+    },
+    "utility_allowance_monthly": {
+      "value": {
+        "studio": 75,
+        "one_br": 100,
+        "two_br": 125
+      },
+      "source": "hacsm_ua_2026",
+      "status": "placeholder",
+      "note": "Placeholder kept at $75/$100/$125 (one statewide value; the model has no per-county allowance). Official schedules checked Nov 30, 2026, all-electric unit, tenant pays electricity only (heating, cooking, other electric, water heating; owner pays water, sewer, trash): San Mateo HACSM 5/1/2026 $90/$108/$147; Sacramento SHRA 4/1/2025 energy-efficient $72/$85/$112 ($87/$102/$136 with A/C); San Diego SDHC 4/1/2026 $100/$119/$163; Fresno Housing 2026 LIHTC energy-efficient mid-rise $111/$130/$177 ($138/$163/$222 with A/C); San Francisco SFHA 1/1/2026 high-rise, heat pump $194/$229/$274. Median of the five: $100/$119/$163. The placeholder sits at the low end. Sources: hacsm_ua_2026, shra_ua_2025, sdhc_ua_2026, fresno_ua_2026, sfha_ua_2026. Los Angeles, Santa Clara and Alameda schedules not retrieved.",
+      "reference_by_county_all_electric": {
+        "note": "Tenant pays electricity only; no A/C unless marked. Not read by the model.",
+        "san_mateo": {
+          "value": {
+            "studio": 90,
+            "one_br": 108,
+            "two_br": 147
+          },
+          "source": "hacsm_ua_2026"
+        },
+        "sacramento": {
+          "value": {
+            "studio": 72,
+            "one_br": 85,
+            "two_br": 112
+          },
+          "with_ac": {
+            "studio": 87,
+            "one_br": 102,
+            "two_br": 136
+          },
+          "source": "shra_ua_2025"
+        },
+        "san_diego": {
+          "value": {
+            "studio": 100,
+            "one_br": 119,
+            "two_br": 163
+          },
+          "source": "sdhc_ua_2026"
+        },
+        "fresno": {
+          "value": {
+            "studio": 111,
+            "one_br": 130,
+            "two_br": 177
+          },
+          "with_ac": {
+            "studio": 138,
+            "one_br": 163,
+            "two_br": 222
+          },
+          "source": "fresno_ua_2026"
+        },
+        "san_francisco": {
+          "value": {
+            "studio": 194,
+            "one_br": 229,
+            "two_br": 274
+          },
+          "source": "sfha_ua_2026"
+        }
+      }
+    },
+    "restricted_rent_cap_pct_of_market": {
+      "value": 0.9,
+      "source": "calhfa_mip",
+      "status": "sourced",
+      "note": "CalHFA MIP: restricted rents at least 10% below market"
+    },
+    "vacancy_restricted": {
+      "value": 0.05,
+      "source": "calhfa_mip",
+      "status": "sourced"
+    },
+    "vacancy_market": {
+      "value": 0.07,
+      "source": "calhfa_mip",
+      "status": "sourced"
+    },
+    "replacement_reserve_per_unit_yr": {
+      "value": 250,
+      "source": "calhfa_mip",
+      "status": "sourced"
+    },
+    "property_tax_rate": {
+      "value": 0.0115,
+      "source": "research05",
+      "status": "placeholder",
+      "note": "1% base plus local levies; research range 1.1-1.25%"
+    },
+    "ownership_tax_status": {
+      "value": "welfare_exemption",
+      "source": "boe_ab1294",
+      "status": "sourced",
+      "note": "Options: welfare_exemption (units at or below 80% AMI exempt), public_direct (all units exempt; possessory-interest caveat), fully_taxable. AB 1294 (ab1294_ch778) would also exempt moderate-income homes in new nonprofit-owned buildings in Alameda, Sacramento and San Francisco from 2027; not modeled."
+    },
+    "public_land": {
+      "value": true,
+      "source": "research06",
+      "status": "sourced",
+      "note": "Land cost set to $0; public land is the model's core premise"
+    },
+    "other_upfront_capital_per_unit": {
+      "value": 0,
+      "source": "research05",
+      "status": "placeholder",
+      "note": "Grants, LIHTC equity, fees, soft loans; user-entered"
+    },
+    "permanent_rate": {
+      "value": 0.055,
+      "source": "calhfa_sheridan_2026",
+      "status": "placeholder",
+      "note": "Placeholder for a public or nonprofit owner borrowing tax-exempt. The only 2026 tax-exempt permanent rate found is CalHFA's: 6.63% fixed (17-year term, 40-year amortization) on a May 2026 approval, priced at AAA MMD plus a 2.20-3.75% spread. No source found for the earlier 5.0-5.75% range. Taxable agency quotes 6.0-6.5% (Northmarq, Greystone). The 4.5% sensitivity shows a lower-cost public bond scenario."
+    },
+    "amortization_years": {
+      "value": 40,
+      "source": "research05",
+      "status": "placeholder",
+      "note": "Research range 35-40 years"
+    },
+    "dscr_target": {
+      "value": 1.2,
+      "source": "greystone",
+      "status": "sourced",
+      "note": "Affordable agency 1.20; range 1.15 (SDHC) to 1.30 (conventional)"
+    },
+    "revolving_fund_share_of_cost": {
+      "value": 0.35,
+      "source": "hoc_hillandale",
+      "status": "sourced",
+      "note": "Typical HOC stack: HPF loan about 35% of cost (search summary)"
+    },
+    "revolving_fund_rate": {
+      "value": 0.05,
+      "source": "hoc_packet",
+      "status": "sourced"
+    },
+    "revolving_fund_term_years": {
+      "value": 5,
+      "source": "hoc_packet",
+      "status": "sourced"
+    },
+    "rent_basis": {
+      "value": "new_construction",
+      "source": "research05",
+      "status": "sourced",
+      "note": "Options: new_construction ($/sf x unit size) or fmr (HUD FY2026, existing stock)"
+    },
+    "labor_standards_per_gross_sf": {
+      "value": 30,
+      "source": "terner2023_mip_text",
+      "status": "sourced",
+      "note": "Always included. Terner's market-rate prototype excludes prevailing wage and states it can add $30/sf. Applied to gross building area per home. Sensitivity: Terner's 2024 LIHTC study found $83-94k per home (offer as 'high' option)."
+    },
+    "gross_sf_per_unit": {
+      "value": 1020,
+      "source": "terner2023_mip_text",
+      "status": "sourced",
+      "note": "122,364 sf / 120 homes"
+    },
+    "tdc_slider": {
+      "value": {
+        "min": 300000,
+        "max": 1200000,
+        "step": 10000
+      },
+      "status": "n/a",
+      "help_text": "Costs change with market conditions; adjust to what you're seeing locally.",
+      "note": "Prominent slider for development cost per home including land. Default = preset tdc_per_unit_incl_land, marked on the track with its source. Also mark the preset's tdc_reference_points. Typed entry still allows $200,000-1,500,000."
+    }
+  },
+  "presets": {
+    "san_mateo": {
+      "label": "San Mateo County",
+      "county": "San Mateo",
+      "ami_4p": {
+        "value": 200800,
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "median_income_by_hh": {
+        "value": {
+          "1": 140550,
+          "2": 160650,
+          "3": 180700
+        },
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "vli_by_hh": {
+        "value": {
+          "1": 73550,
+          "2": 84050,
+          "3": 94550
+        },
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "tdc_per_unit_incl_land": {
+        "value": 630000,
+        "source": "terner2023",
+        "status": "derived",
+        "note": "Bay Area proxy between East Bay $637k and South Bay $623k (2023), held flat"
+      },
+      "land_per_unit": {
+        "value": 62500,
+        "source": "terner2023",
+        "status": "derived",
+        "note": "Inference: Terner TDC minus hard and soft costs (East Bay about $68k, South Bay about $57k per unit)"
+      },
+      "market_rent_psf": {
+        "value": 5,
+        "source": "terner2023",
+        "status": "derived",
+        "note": "Midpoint of Bay Area 2023 new-construction asking rents $4.50-5.70/sf"
+      },
+      "fmr_monthly": {
+        "value": {
+          "studio": 2485,
+          "one_br": 2977,
+          "two_br": 3604
+        },
+        "source": "smc2026",
+        "status": "sourced",
+        "note": "SF HMFA FY2026; matches the HUD USER FY2026 schedule"
+      },
+      "opex_per_unit_yr": {
+        "value": 7500,
+        "source": "terner2023_mip_text",
+        "status": "calibrated",
+        "note": "Calibrated so an all-market, full-cost, fully taxable building reproduces Terner's 2023 return on cost within about 0.5 points; excludes property tax and reserves"
+      },
+      "cap_rate": {
+        "value": 0.0475,
+        "source": "cbre_globest",
+        "status": "sourced",
+        "note": "SF Class A infill 4.5-5.0%"
+      },
+      "income_mix": [
+        {
+          "tier": "Deep",
+          "share": 0.15,
+          "ami_pct": 50,
+          "method": "tcac"
+        },
+        {
+          "tier": "Low",
+          "share": 0.15,
+          "ami_pct": 60,
+          "method": "tcac"
+        },
+        {
+          "tier": "Moderate",
+          "share": 0.2,
+          "ami_pct": 110,
+          "method": "hs"
+        },
+        {
+          "tier": "Market",
+          "share": 0.5,
+          "ami_pct": null,
+          "method": "market"
+        }
+      ],
+      "regional_notes": [
+        "High-rent market: moderate-income rent limits (about $4,820 for a 1BR at 120% AMI) exceed new-construction market rents, so moderate homes rent near market and help carry the building.",
+        "San Mateo County reports a hold-harmless state median of $210,100 (4-person); this preset uses HCD's $200,800."
+      ],
+      "tdc_reference_points": [
+        {
+          "label": "San Mateo affordable (tax credit) pipeline average",
+          "value": 874000,
+          "source": "bahfa_pipeline_2024"
+        },
+        {
+          "label": "Bay Area affordable, lowest-cost quartile",
+          "value": 530000,
+          "source": "bahfa_pipeline_2024"
+        }
+      ]
+    },
+    "sacramento": {
+      "label": "Sacramento County",
+      "county": "Sacramento",
+      "ami_4p": {
+        "value": 124000,
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "median_income_by_hh": {
+        "value": {
+          "1": 86800,
+          "2": 99200,
+          "3": 111600
+        },
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "vli_by_hh": {
+        "value": {
+          "1": 46000,
+          "2": 52600,
+          "3": 59150
+        },
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "tdc_per_unit_incl_land": {
+        "value": 510000,
+        "source": "terner2023",
+        "status": "sourced",
+        "note": "Terner Sacramento prototype about $508k (2023), held flat"
+      },
+      "land_per_unit": {
+        "value": 35000,
+        "source": "terner2023",
+        "status": "derived",
+        "note": "Inference: $61.0M TDC - $40.5M hard - $16.3M soft = $4.2M / 120 units"
+      },
+      "market_rent_psf": {
+        "value": 3.6,
+        "source": "terner2023",
+        "status": "derived",
+        "note": "Midpoint of Sacramento 2023 new-construction asking rents $3.25-4.00/sf"
+      },
+      "fmr_monthly": {
+        "value": {
+          "studio": 1748,
+          "one_br": 1832,
+          "two_br": 2255
+        },
+        "source": "hud_fmr_fy2026",
+        "status": "sourced",
+        "note": "Sacramento--Roseville--Arden-Arcade HMFA, FY2026 (HUD USER schedule)"
+      },
+      "opex_per_unit_yr": {
+        "value": 5500,
+        "source": "terner2023_mip_text",
+        "status": "calibrated",
+        "note": "Calibrated so an all-market, full-cost, fully taxable building reproduces Terner's 2023 return on cost within about 0.5 points; excludes property tax and reserves"
+      },
+      "cap_rate": {
+        "value": 0.055,
+        "source": "cbre_globest",
+        "status": "sourced",
+        "note": "Sacramento Class A generally 5-5.75%"
+      },
+      "income_mix": [
+        {
+          "tier": "Deep",
+          "share": 0.1,
+          "ami_pct": 50,
+          "method": "tcac"
+        },
+        {
+          "tier": "Low",
+          "share": 0.15,
+          "ami_pct": 60,
+          "method": "tcac"
+        },
+        {
+          "tier": "Moderate",
+          "share": 0.15,
+          "ami_pct": 110,
+          "method": "hs"
+        },
+        {
+          "tier": "Market",
+          "share": 0.6,
+          "ami_pct": null,
+          "method": "market"
+        }
+      ],
+      "regional_notes": [
+        "Moderate-income rent limits sit above typical new-construction rents, so moderate homes rent near market.",
+        "AB 1294 (Ch. 778, Stats. 2026) creates a 15-year partial property tax exemption for homes rented at affordable rents to households up to 120% AMI in new nonprofit-owned buildings completed 2027-2029 in Alameda County, Sacramento County and San Francisco. Not modeled: the calculator still taxes moderate homes under the welfare exemption."
+      ]
+    },
+    "los_angeles": {
+      "label": "Los Angeles County",
+      "county": "Los Angeles",
+      "ami_4p": {
+        "value": 108100,
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "median_income_by_hh": {
+        "value": {
+          "1": 75650,
+          "2": 86500,
+          "3": 97300
+        },
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "vli_by_hh": {
+        "value": {
+          "1": 58300,
+          "2": 66650,
+          "3": 74950
+        },
+        "source": "hcd2026",
+        "status": "sourced",
+        "note": "HUD VLI exceeds 50% of AMI in LA; see regional note"
+      },
+      "tdc_per_unit_incl_land": {
+        "value": 595000,
+        "source": "terner2023",
+        "status": "sourced",
+        "note": "Terner LA Westside prototype about $594k (2023), held flat; lower-cost submarkets would be less"
+      },
+      "land_per_unit": {
+        "value": 70000,
+        "source": "research05",
+        "status": "placeholder",
+        "note": "LA hard cost not legible in Terner extract; land residual unknown"
+      },
+      "market_rent_psf": {
+        "value": 4.85,
+        "source": "terner2023",
+        "status": "derived",
+        "note": "Midpoint of LA Westside 2023 new-construction asking rents $4.40-5.30/sf; LA rents flat to falling into 2026"
+      },
+      "fmr_monthly": {
+        "value": {
+          "studio": 2079,
+          "one_br": 2328,
+          "two_br": 2903
+        },
+        "source": "fr_la_fmr",
+        "status": "sourced"
+      },
+      "opex_per_unit_yr": {
+        "value": 6500,
+        "source": "terner2023_mip_text",
+        "status": "calibrated",
+        "note": "Calibrated so an all-market, full-cost, fully taxable building reproduces Terner's 2023 return on cost within about 0.5 points; excludes property tax and reserves"
+      },
+      "cap_rate": {
+        "value": 0.05,
+        "source": "cbre_globest",
+        "status": "sourced",
+        "note": "LA stabilized infill 4.75-5.5%"
+      },
+      "income_mix": [
+        {
+          "tier": "Deep",
+          "share": 0.1,
+          "ami_pct": 50,
+          "method": "tcac"
+        },
+        {
+          "tier": "Low",
+          "share": 0.1,
+          "ami_pct": 60,
+          "method": "tcac"
+        },
+        {
+          "tier": "Moderate",
+          "share": 0.1,
+          "ami_pct": 110,
+          "method": "hs"
+        },
+        {
+          "tier": "Market",
+          "share": 0.7,
+          "ami_pct": null,
+          "method": "market"
+        }
+      ],
+      "regional_notes": [
+        "Moderate-income rents (about $2,595 for a 1BR at 120% AMI) are at or near market (FMR $2,328), so moderate homes add little extra income. Self-sufficiency depends on cheap land and capital.",
+        "HUD's LA income limits sit unusually high relative to AMI, so TCAC '60%' rents (about $1,874 1BR) roughly equal the citywide median asking rent ($1,864)."
+      ]
+    },
+    "fresno": {
+      "label": "Fresno County",
+      "county": "Fresno",
+      "ami_4p": {
+        "value": 97100,
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "median_income_by_hh": {
+        "value": {
+          "1": 67950,
+          "2": 77700,
+          "3": 87400
+        },
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "vli_by_hh": {
+        "value": {
+          "1": 34000,
+          "2": 38850,
+          "3": 43700
+        },
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "tdc_per_unit_incl_land": {
+        "value": 425000,
+        "source": "research05",
+        "status": "placeholder",
+        "note": "Extrapolated below Sacramento ($400-450k); no Fresno source found (searched Nov 30, 2026)"
+      },
+      "land_per_unit": {
+        "value": 25000,
+        "source": "research05",
+        "status": "placeholder",
+        "note": "No source"
+      },
+      "market_rent_psf": {
+        "value": 2.85,
+        "source": "research05",
+        "status": "placeholder",
+        "note": "Research placeholder $2.75-3.00/sf; no published Fresno new-construction rent per sq ft. Cross-check: at $2.85 the model's average market rent (about $2,300) is about 8% above Northmarq's Q2 2026 Central Valley Class A asking rent ($2,127), so this may be somewhat high"
+      },
+      "fmr_monthly": {
+        "value": {
+          "studio": 1347,
+          "one_br": 1355,
+          "two_br": 1664
+        },
+        "source": "hud_fmr_fy2026",
+        "status": "sourced",
+        "note": "Fresno HMFA, FY2026 (HUD USER schedule)"
+      },
+      "opex_per_unit_yr": {
+        "value": 5000,
+        "source": "terner2023_mip_text",
+        "status": "placeholder",
+        "note": "Scaled down from Sacramento; no Terner benchmark for Fresno"
+      },
+      "cap_rate": {
+        "value": 0.065,
+        "source": "lee_fresno_3q26",
+        "status": "sourced",
+        "note": "Lee & Associates Fresno Q3 2026 average 6.48% (all classes); Northmarq Central Valley Q2 2026 average 6.9% (range 5.7-7.8%)"
+      },
+      "income_mix": [
+        {
+          "tier": "Deep",
+          "share": 0.1,
+          "ami_pct": 50,
+          "method": "tcac"
+        },
+        {
+          "tier": "Low",
+          "share": 0.1,
+          "ami_pct": 60,
+          "method": "tcac"
+        },
+        {
+          "tier": "Moderate",
+          "share": 0.1,
+          "ami_pct": 110,
+          "method": "hs"
+        },
+        {
+          "tier": "Market",
+          "share": 0.7,
+          "ami_pct": null,
+          "method": "market"
+        }
+      ],
+      "regional_notes": [
+        "Moderate-income rent limits (about $2,331 for a 1BR at 120% AMI) far exceed market (FMR $1,355), so moderate homes rent at market. Self-sufficiency depends on cheap land and capital.",
+        "Development cost, land and market rent are placeholders; treat results as especially rough."
+      ]
+    },
+    "san_francisco": {
+      "label": "San Francisco",
+      "county": "San Francisco",
+      "ami_4p": {
+        "value": 200800,
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "median_income_by_hh": {
+        "value": {
+          "1": 140550,
+          "2": 160650,
+          "3": 180700
+        },
+        "source": "hcd2026",
+        "status": "sourced",
+        "note": "Same as San Mateo (one HUD metro area)"
+      },
+      "vli_by_hh": {
+        "value": {
+          "1": 73550,
+          "2": 84050,
+          "3": 94550
+        },
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "tdc_per_unit_incl_land": {
+        "value": 705000,
+        "source": "sf_controller_2026",
+        "status": "derived",
+        "note": "SF Controller 2026 low-rise and mid-rise rental prototypes average $625.50 per gross sq ft (hard + soft, excl. land) x 1,020 gsf = $638,000, plus $68,000 land. At the study's own larger homes (about 1,170 gsf) the same prototypes come to about $800,000 per home with land. Prevailing-wage treatment not stated [VERIFY]"
+      },
+      "tdc_reference_points": [
+        {
+          "label": "SF market-rate low/mid-rise, study home size, incl. land",
+          "value": 800000,
+          "source": "sf_controller_2026"
+        },
+        {
+          "label": "SF market-rate high-rise, incl. land",
+          "value": 955000,
+          "source": "sf_controller_2026"
+        },
+        {
+          "label": "SF affordable (tax credit) average, 2024",
+          "value": 954000,
+          "source": "sf_bla_2026"
+        }
+      ],
+      "land_per_unit": {
+        "value": 68000,
+        "source": "sf_controller_2026",
+        "status": "sourced",
+        "note": "Only market-rate land sale since 2023, $68,000 per home; study range $60,000-70,000"
+      },
+      "market_rent_psf": {
+        "value": 5.45,
+        "source": "sf_controller_2026",
+        "status": "derived",
+        "note": "About the midpoint of the 2026 low-rise ($5.22) and mid-rise ($5.65) prototype market rents per sq ft per month"
+      },
+      "fmr_monthly": {
+        "value": {
+          "studio": 2485,
+          "one_br": 2977,
+          "two_br": 3604
+        },
+        "source": "smc2026",
+        "status": "sourced",
+        "note": "SF HMFA FY2026 (same HMFA as San Mateo); matches the HUD USER FY2026 schedule"
+      },
+      "opex_per_unit_yr": {
+        "value": 7500,
+        "source": "terner2023_mip_text",
+        "status": "calibrated",
+        "note": "Proxy: Bay Area calibration value: calibrated so an all-market, full-cost, fully taxable building reproduces Terner's 2023 East Bay and South Bay return on cost within about 0.5 points; excludes property tax and reserves. No SF-specific calibration; SF operating costs may be higher"
+      },
+      "cap_rate": {
+        "value": 0.0475,
+        "source": "cbre_globest",
+        "status": "sourced",
+        "note": "CBRE SF Class A infill 4.5-5.0%; Matthews Q3 2026 citywide average 4.79%"
+      },
+      "income_mix": [
+        {
+          "tier": "Deep",
+          "share": 0.15,
+          "ami_pct": 50,
+          "method": "tcac"
+        },
+        {
+          "tier": "Low",
+          "share": 0.15,
+          "ami_pct": 60,
+          "method": "tcac"
+        },
+        {
+          "tier": "Moderate",
+          "share": 0.2,
+          "ami_pct": 110,
+          "method": "hs"
+        },
+        {
+          "tier": "Market",
+          "share": 0.5,
+          "ami_pct": null,
+          "method": "market"
+        }
+      ],
+      "regional_notes": [
+        "Same income limits as San Mateo (both in the San Francisco HUD metro area). Moderate-income rent limits exceed new-construction rents, so moderate homes rent near market.",
+        "Cost and rent come from the city's 2026 inclusionary feasibility study, which found no market-rate rental prototype feasible even with free land. Tax-credit affordable homes averaged about $954,000 each in 2024.",
+        "Rents rose sharply in 2026 (about 15% year over year, CBRE), so the 2026 study's rents may already be low.",
+        "AB 1294 (Ch. 778, Stats. 2026) creates a 15-year partial property tax exemption for homes rented at affordable rents to households up to 120% AMI in new nonprofit-owned buildings completed 2027-2029 in Alameda County, Sacramento County and San Francisco. Not modeled: the calculator still taxes moderate homes under the welfare exemption."
+      ]
+    },
+    "santa_clara": {
+      "label": "Santa Clara County",
+      "county": "Santa Clara",
+      "ami_4p": {
+        "value": 205500,
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "median_income_by_hh": {
+        "value": {
+          "1": 143850,
+          "2": 164400,
+          "3": 184950
+        },
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "vli_by_hh": {
+        "value": {
+          "1": 71950,
+          "2": 82200,
+          "3": 92500
+        },
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "tdc_per_unit_incl_land": {
+        "value": 623000,
+        "source": "terner2023",
+        "status": "sourced",
+        "note": "Terner South Bay prototype $74.8M / 120 = $623k (2023), held flat"
+      },
+      "tdc_reference_points": [
+        {
+          "label": "Santa Clara affordable (tax credit) pipeline average",
+          "value": 868000,
+          "source": "bahfa_pipeline_2024"
+        },
+        {
+          "label": "Bay Area affordable, lowest-cost quartile",
+          "value": 530000,
+          "source": "bahfa_pipeline_2024"
+        }
+      ],
+      "land_per_unit": {
+        "value": 57000,
+        "source": "terner2023",
+        "status": "derived",
+        "note": "Inference: $74.8M TDC - $49.3M hard - $18.7M soft = $6.8M / 120"
+      },
+      "market_rent_psf": {
+        "value": 4.7,
+        "source": "terner2023",
+        "status": "derived",
+        "note": "About the midpoint of South Bay 2023 new-construction asking rents $4.50-4.85/sf; Silicon Valley rents up 8.6% in the year to Q3 2026 (CBRE)"
+      },
+      "fmr_monthly": {
+        "value": {
+          "studio": 2621,
+          "one_br": 2982,
+          "two_br": 3483
+        },
+        "source": "hud_fmr_fy2026",
+        "status": "sourced",
+        "note": "San Jose-Sunnyvale-Santa Clara HMFA, FY2026 (HUD USER schedule)"
+      },
+      "opex_per_unit_yr": {
+        "value": 7500,
+        "source": "terner2023_mip_text",
+        "status": "calibrated",
+        "note": "Bay Area calibration value: calibrated so an all-market, full-cost, fully taxable building reproduces Terner's 2023 East Bay and South Bay return on cost within about 0.5 points; excludes property tax and reserves"
+      },
+      "cap_rate": {
+        "value": 0.05,
+        "source": "matthews_sj_3q26",
+        "status": "sourced",
+        "note": "Matthews San Jose Q3 2026 average 4.99%"
+      },
+      "income_mix": [
+        {
+          "tier": "Deep",
+          "share": 0.15,
+          "ami_pct": 50,
+          "method": "tcac"
+        },
+        {
+          "tier": "Low",
+          "share": 0.15,
+          "ami_pct": 60,
+          "method": "tcac"
+        },
+        {
+          "tier": "Moderate",
+          "share": 0.2,
+          "ami_pct": 110,
+          "method": "hs"
+        },
+        {
+          "tier": "Market",
+          "share": 0.5,
+          "ami_pct": null,
+          "method": "market"
+        }
+      ],
+      "regional_notes": [
+        "Highest AMI of the presets ($205,500). Moderate-income rent limits exceed new-construction rents, so moderate homes rent near market and help carry the building.",
+        "Development cost is Terner's 2023 South Bay prototype held flat; tax-credit affordable projects in the county averaged about $868,000 per home (BAHFA pipeline, 2021-2023 awards)."
+      ]
+    },
+    "alameda": {
+      "label": "Alameda County",
+      "county": "Alameda",
+      "ami_4p": {
+        "value": 162800,
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "median_income_by_hh": {
+        "value": {
+          "1": 113950,
+          "2": 130250,
+          "3": 146500
+        },
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "vli_by_hh": {
+        "value": {
+          "1": 59400,
+          "2": 67900,
+          "3": 76400
+        },
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "tdc_per_unit_incl_land": {
+        "value": 637000,
+        "source": "terner2023",
+        "status": "sourced",
+        "note": "Terner East Bay prototype $80.8M / 120 = $637k (2023), held flat"
+      },
+      "tdc_reference_points": [
+        {
+          "label": "Alameda affordable (tax credit) pipeline average",
+          "value": 825000,
+          "source": "bahfa_pipeline_2024"
+        },
+        {
+          "label": "Bay Area affordable, lowest-cost quartile",
+          "value": 530000,
+          "source": "bahfa_pipeline_2024"
+        },
+        {
+          "label": "Unincorporated Alameda County 5-story market-rate rental (draft, July 2026)",
+          "value": 566000,
+          "source": "alameda_iz_2026"
+        }
+      ],
+      "land_per_unit": {
+        "value": 68000,
+        "source": "terner2023",
+        "status": "derived",
+        "note": "Inference: $80.8M TDC - $52.9M hard - $19.7M soft = $8.2M / 120"
+      },
+      "market_rent_psf": {
+        "value": 5.25,
+        "source": "terner2023",
+        "status": "derived",
+        "note": "Midpoint of East Bay 2023 new-construction asking rents $4.80-5.70/sf"
+      },
+      "fmr_monthly": {
+        "value": {
+          "studio": 2142,
+          "one_br": 2385,
+          "two_br": 2912
+        },
+        "source": "oha_ps2026",
+        "status": "sourced",
+        "note": "Oakland-Fremont HMFA FY2026; OHA payment standards set at 100% of FMR; matches the HUD USER FY2026 schedule"
+      },
+      "opex_per_unit_yr": {
+        "value": 7500,
+        "source": "terner2023_mip_text",
+        "status": "calibrated",
+        "note": "Bay Area calibration value: calibrated so an all-market, full-cost, fully taxable building reproduces Terner's 2023 East Bay and South Bay return on cost within about 0.5 points; excludes property tax and reserves"
+      },
+      "cap_rate": {
+        "value": 0.051,
+        "source": "lee_eastbay_1q26",
+        "status": "sourced",
+        "note": "Lee & Associates East Bay Q1 2026 5.1%; CBRE Oakland Class A 5-5.75%"
+      },
+      "income_mix": [
+        {
+          "tier": "Deep",
+          "share": 0.15,
+          "ami_pct": 50,
+          "method": "tcac"
+        },
+        {
+          "tier": "Low",
+          "share": 0.15,
+          "ami_pct": 60,
+          "method": "tcac"
+        },
+        {
+          "tier": "Moderate",
+          "share": 0.2,
+          "ami_pct": 110,
+          "method": "hs"
+        },
+        {
+          "tier": "Market",
+          "share": 0.5,
+          "ami_pct": null,
+          "method": "market"
+        }
+      ],
+      "regional_notes": [
+        "New-construction rents (about $4,000 for a 1BR) sit far above existing-building rents (FMR $2,385), so the rent basis matters a lot here.",
+        "AB 1294 (Ch. 778, Stats. 2026) creates a 15-year partial property tax exemption for homes rented at affordable rents to households up to 120% AMI in new nonprofit-owned buildings completed 2027-2029 in Alameda County, Sacramento County and San Francisco. Not modeled: the calculator still taxes moderate homes under the welfare exemption."
+      ]
+    },
+    "san_diego": {
+      "label": "San Diego County",
+      "county": "San Diego",
+      "ami_4p": {
+        "value": 130900,
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "median_income_by_hh": {
+        "value": {
+          "1": 91650,
+          "2": 104700,
+          "3": 117800
+        },
+        "source": "hcd2026",
+        "status": "sourced"
+      },
+      "vli_by_hh": {
+        "value": {
+          "1": 61250,
+          "2": 70000,
+          "3": 78750
+        },
+        "source": "hcd2026",
+        "status": "sourced",
+        "note": "HUD VLI (4-person $87,450) is about 67% of AMI, as in LA; see regional note"
+      },
+      "tdc_per_unit_incl_land": {
+        "value": 535000,
+        "source": "terner_sim_2026",
+        "status": "sourced",
+        "note": "Terner Center (May 2026): median development cost of feasible market-rate projects in the City of San Diego, about $535,000 per unit including land. A citywide median across project types, not a mid-rise prototype, and feasible projects skew lower-cost. Replaces the earlier tax-credit proxy ($590,000; 2023 LIHTC average $586,525), now a reference tick"
+      },
+      "tdc_reference_points": [
+        {
+          "label": "San Diego market-rate, median of feasible projects (Terner 2026)",
+          "value": 535000,
+          "source": "terner_sim_2026"
+        },
+        {
+          "label": "San Diego tax-credit new construction, 2023 average",
+          "value": 587000,
+          "source": "sdhc_bae_2025"
+        },
+        {
+          "label": "Same, projected 2024 (SDHC/BAE)",
+          "value": 668000,
+          "source": "sdhc_bae_2025"
+        }
+      ],
+      "land_per_unit": {
+        "value": 45000,
+        "source": "sdhc_bae_2025",
+        "status": "derived",
+        "note": "Average land and acquisition cost of San Diego tax-credit new construction, 2017-2023 ($45,768); no market-rate land figure found"
+      },
+      "market_rent_psf": {
+        "value": 3.75,
+        "source": "northmarq_sd_2q26",
+        "status": "placeholder",
+        "note": "Rough derivation: downtown Class A asking rent $3,074/month (Northmarq Q2 2026) / 827 sf average new San Diego apartment (Yardi via Axios) = $3.72/sf. Mixes two sources; no published new-construction $/sf found. Cross-check: Terner (May 2026) puts San Diego 2BR rents around $3,500/month; the model's new-construction 2BR is $3,975"
+      },
+      "fmr_monthly": {
+        "value": {
+          "studio": 2288,
+          "one_br": 2459,
+          "two_br": 3001
+        },
+        "source": "hud_fmr_fy2026",
+        "status": "sourced",
+        "note": "San Diego-Chula Vista-Carlsbad MSA, FY2026 (HUD USER schedule)"
+      },
+      "opex_per_unit_yr": {
+        "value": 6500,
+        "source": "terner2023_mip_text",
+        "status": "placeholder",
+        "note": "Los Angeles calibrated value applied; no Terner benchmark for San Diego"
+      },
+      "cap_rate": {
+        "value": 0.049,
+        "source": "matthews_sd_3q26",
+        "status": "sourced",
+        "note": "Matthews Q3 2026 4.92%; Kidder Mathews 3Q 2026 4.9%; Northmarq Q2 2026 4.7%"
+      },
+      "income_mix": [
+        {
+          "tier": "Deep",
+          "share": 0.1,
+          "ami_pct": 50,
+          "method": "tcac"
+        },
+        {
+          "tier": "Low",
+          "share": 0.1,
+          "ami_pct": 60,
+          "method": "tcac"
+        },
+        {
+          "tier": "Moderate",
+          "share": 0.1,
+          "ami_pct": 110,
+          "method": "hs"
+        },
+        {
+          "tier": "Market",
+          "share": 0.7,
+          "ami_pct": null,
+          "method": "market"
+        }
+      ],
+      "regional_notes": [
+        "As in Los Angeles, federal income limits sit high relative to the area median, so tax-credit rents are close to typical market rents.",
+        "Moderate-income rent limits (about $2,880 for a 1BR at 110% AMI) are at or above market, so moderate homes rent near market.",
+        "Development cost is a citywide median of feasible market-rate projects (Terner 2026), not a prototype; market rent per sq ft and operating cost are placeholders. Treat results as rough."
+      ]
+    }
+  },
+  "qa_reference_outputs": {
+    "note": "Regenerated 2026-11-30 for all eight presets (calibrated inputs). public_direct also gives breakeven_cost_per_unit (the land-free, labor-inclusive cost at which a public-owned building fully self-finances) and 4.5% results.",
+    "welfare_exemption": {
+      "san_mateo": {
+        "tdc": 598100,
+        "egi": 38182.2638,
+        "opex": 7750,
+        "ptax": 4814.705,
+        "noi": 25617.5588,
+        "roc": 0.0428,
+        "loan": 344920.4423,
+        "ltc": 0.5767,
+        "pub": 253179.5577,
+        "surp": 4269.5931,
+        "dscr_full": 0.692,
+        "rec": 0
+      },
+      "sacramento": {
+        "tdc": 505600,
+        "egi": 27483.0798,
+        "opex": 5750,
+        "ptax": 4360.8,
+        "noi": 17372.2798,
+        "roc": 0.0344,
+        "loan": 233904.194,
+        "ltc": 0.4626,
+        "pub": 271695.806,
+        "surp": 2895.38,
+        "dscr_full": 0.5552,
+        "rec": 0
+      },
+      "los_angeles": {
+        "tdc": 555600,
+        "egi": 37051.0855,
+        "opex": 6750,
+        "ptax": 5111.52,
+        "noi": 25189.5655,
+        "roc": 0.0453,
+        "loan": 339157.8477,
+        "ltc": 0.6104,
+        "pub": 216442.1523,
+        "surp": 4198.2609,
+        "dscr_full": 0.7325,
+        "rec": 0
+      },
+      "fresno": {
+        "tdc": 430600,
+        "egi": 22320.3279,
+        "opex": 5250,
+        "ptax": 3961.52,
+        "noi": 13108.8079,
+        "roc": 0.0304,
+        "loan": 176499.8711,
+        "ltc": 0.4099,
+        "pub": 254100.1289,
+        "surp": 2184.8013,
+        "dscr_full": 0.4919,
+        "rec": 0
+      },
+      "san_francisco": {
+        "tdc": 667600,
+        "egi": 40709.2532,
+        "opex": 7750,
+        "ptax": 5374.18,
+        "noi": 27585.0732,
+        "roc": 0.0413,
+        "loan": 371411.4886,
+        "ltc": 0.5563,
+        "pub": 296188.5114,
+        "surp": 4597.5122,
+        "dscr_full": 0.6676,
+        "rec": 0
+      },
+      "santa_clara": {
+        "tdc": 596600,
+        "egi": 36166.6465,
+        "opex": 7750,
+        "ptax": 4802.63,
+        "noi": 23614.0165,
+        "roc": 0.0396,
+        "loan": 317944.3087,
+        "ltc": 0.5329,
+        "pub": 278655.6913,
+        "surp": 3935.6694,
+        "dscr_full": 0.6395,
+        "rec": 0
+      },
+      "alameda": {
+        "tdc": 599600,
+        "egi": 37323.3892,
+        "opex": 7750,
+        "ptax": 4826.78,
+        "noi": 24746.6092,
+        "roc": 0.0413,
+        "loan": 333193.7867,
+        "ltc": 0.5557,
+        "pub": 266406.2133,
+        "surp": 4124.4349,
+        "dscr_full": 0.6668,
+        "rec": 0
+      },
+      "san_diego": {
+        "tdc": 520600,
+        "egi": 30644.0865,
+        "opex": 6750,
+        "ptax": 4789.52,
+        "noi": 19104.5665,
+        "roc": 0.0367,
+        "loan": 257228.0829,
+        "ltc": 0.4941,
+        "pub": 263371.9171,
+        "surp": 3184.0944,
+        "dscr_full": 0.5929,
+        "rec": 0
+      }
+    },
+    "public_direct": {
+      "san_mateo": {
+        "noi": 30432.2638,
+        "ltc": 0.6851,
+        "rec": 0.1002,
+        "dscr_full": 0.8221,
+        "breakeven_cost_per_unit": 409747,
+        "ltc_4.5pct": 0.786,
+        "rec_4.5pct": 0.3885
+      },
+      "sacramento": {
+        "noi": 21733.0798,
+        "ltc": 0.5788,
+        "rec": 0,
+        "dscr_full": 0.6945,
+        "breakeven_cost_per_unit": 292619,
+        "ltc_4.5pct": 0.664,
+        "rec_4.5pct": 0.04
+      },
+      "los_angeles": {
+        "noi": 30301.0855,
+        "ltc": 0.7343,
+        "rec": 0.2409,
+        "dscr_full": 0.8812,
+        "breakeven_cost_per_unit": 407980,
+        "ltc_4.5pct": 0.8424,
+        "rec_4.5pct": 0.5499
+      },
+      "fresno": {
+        "noi": 17070.3279,
+        "ltc": 0.5338,
+        "rec": 0,
+        "dscr_full": 0.6405,
+        "breakeven_cost_per_unit": 229839,
+        "ltc_4.5pct": 0.6124,
+        "rec_4.5pct": 0
+      },
+      "san_francisco": {
+        "noi": 32959.2532,
+        "ltc": 0.6647,
+        "rec": 0.0421,
+        "dscr_full": 0.7977,
+        "breakeven_cost_per_unit": 443771,
+        "ltc_4.5pct": 0.7626,
+        "rec_4.5pct": 0.3218
+      },
+      "santa_clara": {
+        "noi": 28416.6465,
+        "ltc": 0.6413,
+        "rec": 0,
+        "dscr_full": 0.7696,
+        "breakeven_cost_per_unit": 382608,
+        "ltc_4.5pct": 0.7358,
+        "rec_4.5pct": 0.245
+      },
+      "alameda": {
+        "noi": 29573.3892,
+        "ltc": 0.6641,
+        "rec": 0.0402,
+        "dscr_full": 0.7969,
+        "breakeven_cost_per_unit": 398183,
+        "ltc_4.5pct": 0.7619,
+        "rec_4.5pct": 0.3197
+      },
+      "san_diego": {
+        "noi": 23894.0865,
+        "ltc": 0.618,
+        "rec": 0,
+        "dscr_full": 0.7416,
+        "breakeven_cost_per_unit": 321715,
+        "ltc_4.5pct": 0.709,
+        "rec_4.5pct": 0.1685
+      }
+    }
+  },
+  "acquisition_mode": {
+    "description": "Buy an existing apartment building instead of building new. Market rents use HUD Fair Market Rents (existing stock). No land or construction labor allowance; rehab budget includes labor standards.",
+    "common": {
+      "closing_soft_pct_of_price": {
+        "value": 0.04,
+        "status": "placeholder",
+        "source": "research05"
+      },
+      "rehab_per_unit_incl_labor": {
+        "value": 40000,
+        "status": "placeholder",
+        "source": "research05",
+        "note": "Light-to-moderate rehab including prevailing wage; Terner 2024 found prevailing wage adds about $48k on LIHTC rehab projects"
+      },
+      "rent_basis": "fair_market_rent",
+      "income_mix": "same as region preset"
+    },
+    "presets": {
+      "san_mateo": {
+        "price_per_unit": {
+          "value": 500000,
+          "status": "derived",
+          "source": "costar_san_mateo_sale",
+          "note": "Thin data: one CoStar sale ~$484k; Santa Clara newer-building sales ~$637-700k. Low confidence"
+        },
+        "fmr_monthly": {
+          "value": {
+            "studio": 2485,
+            "one_br": 2977,
+            "two_br": 3604
+          },
+          "status": "sourced",
+          "source": "smc2026"
+        }
+      },
+      "sacramento": {
+        "price_per_unit": {
+          "value": 210000,
+          "status": "sourced",
+          "source": "matthews_sac_3q26",
+          "note": "Sources range $184k-239k (Yardi, Kidder)"
+        },
+        "fmr_monthly": {
+          "value": {
+            "studio": 1748,
+            "one_br": 1832,
+            "two_br": 2255
+          },
+          "status": "sourced",
+          "source": "hud_fmr_fy2026"
+        }
+      },
+      "los_angeles": {
+        "price_per_unit": {
+          "value": 300000,
+          "status": "derived",
+          "source": "kidder_la_3q26",
+          "note": "Between county average $281,576 (3Q26) and HACLA Emerald $322,665 (2025)"
+        },
+        "fmr_monthly": {
+          "value": {
+            "studio": 2079,
+            "one_br": 2328,
+            "two_br": 2903
+          },
+          "status": "sourced",
+          "source": "fr_la_fmr"
+        }
+      },
+      "fresno": {
+        "price_per_unit": {
+          "value": 156000,
+          "status": "sourced",
+          "source": "lee_fresno_3q26",
+          "note": "Lee & Associates Fresno Q3 2026 average $156,000 per unit (cap rate 6.48%). Visintainer mid-2026 median $119,577 (6 closings); Northmarq Central Valley YTD median $105,000"
+        },
+        "fmr_monthly": {
+          "value": {
+            "studio": 1347,
+            "one_br": 1355,
+            "two_br": 1664
+          },
+          "status": "sourced",
+          "source": "hud_fmr_fy2026"
+        }
+      },
+      "san_francisco": {
+        "price_per_unit": {
+          "value": 450000,
+          "source": "matthews_sf_3q26",
+          "status": "sourced",
+          "note": "Matthews SF Q3 2026 about $447k; Kidder Bay Area-wide average $387,409; new luxury trades $767k"
+        },
+        "fmr_monthly": {
+          "value": {
+            "studio": 2485,
+            "one_br": 2977,
+            "two_br": 3604
+          },
+          "source": "smc2026",
+          "status": "sourced"
+        }
+      },
+      "santa_clara": {
+        "price_per_unit": {
+          "value": 420000,
+          "source": "matthews_sj_3q26",
+          "status": "sourced",
+          "note": "Matthews San Jose Q3 2026 about $421k; newer large trades $545k-826k (Kidder 3Q 2026)"
+        },
+        "fmr_monthly": {
+          "value": {
+            "studio": 2621,
+            "one_br": 2982,
+            "two_br": 3483
+          },
+          "source": "hud_fmr_fy2026",
+          "status": "sourced"
+        }
+      },
+      "alameda": {
+        "price_per_unit": {
+          "value": 375000,
+          "source": "lee_eastbay_1q26",
+          "status": "sourced",
+          "note": "Lee & Associates East Bay Q1 2026 average $374,231"
+        },
+        "fmr_monthly": {
+          "value": {
+            "studio": 2142,
+            "one_br": 2385,
+            "two_br": 2912
+          },
+          "source": "oha_ps2026",
+          "status": "sourced"
+        }
+      },
+      "san_diego": {
+        "price_per_unit": {
+          "value": 360000,
+          "source": "matthews_sd_3q26",
+          "status": "sourced",
+          "note": "Matthews Q3 2026 about $362k; other 2026 reports $271,747 (Kidder 3Q) to $415,000 (Northmarq YTD median)"
+        },
+        "fmr_monthly": {
+          "value": {
+            "studio": 2288,
+            "one_br": 2459,
+            "two_br": 3001
+          },
+          "source": "hud_fmr_fy2026",
+          "status": "sourced"
+        }
+      }
+    },
+    "qa_reference_outputs": {
+      "public_direct_5.5pct": {
+        "san_mateo": {
+          "cost": 560000,
+          "noi": 23061,
+          "ltc": 0.55,
+          "rec": 0
+        },
+        "sacramento": {
+          "cost": 258400,
+          "noi": 14068,
+          "ltc": 0.73,
+          "rec": 0.24
+        },
+        "los_angeles": {
+          "cost": 352000,
+          "noi": 18754,
+          "ltc": 0.72,
+          "rec": 0.19
+        },
+        "fresno": {
+          "cost": 202240,
+          "noi": 9687,
+          "ltc": 0.64,
+          "rec": 0
+        },
+        "san_francisco": {
+          "cost": 508000,
+          "noi": 23061,
+          "ltc": 0.61,
+          "rec": 0
+        },
+        "santa_clara": {
+          "cost": 476800,
+          "noi": 22842,
+          "ltc": 0.65,
+          "rec": 0
+        },
+        "alameda": {
+          "cost": 430000,
+          "noi": 17204,
+          "ltc": 0.54,
+          "rec": 0
+        },
+        "san_diego": {
+          "cost": 414400,
+          "noi": 20190,
+          "ltc": 0.66,
+          "rec": 0.02
+        }
+      },
+      "welfare_exemption_5.5pct": {
+        "san_mateo": {
+          "ltc": 0.45
+        },
+        "sacramento": {
+          "ltc": 0.62
+        },
+        "los_angeles": {
+          "ltc": 0.59
+        },
+        "fresno": {
+          "ltc": 0.52
+        },
+        "san_francisco": {
+          "ltc": 0.5
+        },
+        "santa_clara": {
+          "ltc": 0.54
+        },
+        "alameda": {
+          "ltc": 0.43
+        },
+        "san_diego": {
+          "ltc": 0.53
+        }
+      },
+      "public_direct_4.5pct": {
+        "san_mateo": {
+          "ltc": 0.64,
+          "rec": 0
+        },
+        "sacramento": {
+          "ltc": 0.84,
+          "rec": 0.55
+        },
+        "los_angeles": {
+          "ltc": 0.82,
+          "rec": 0.49
+        },
+        "fresno": {
+          "ltc": 0.74,
+          "rec": 0.26
+        },
+        "san_francisco": {
+          "ltc": 0.7,
+          "rec": 0.15
+        },
+        "santa_clara": {
+          "ltc": 0.74,
+          "rec": 0.26
+        },
+        "alameda": {
+          "ltc": 0.62,
+          "rec": 0
+        },
+        "san_diego": {
+          "ltc": 0.75,
+          "rec": 0.29
+        }
+      }
+    }
+  }
+}

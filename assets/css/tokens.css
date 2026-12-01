@@ -1,0 +1,59 @@
+/* Design tokens — "The Public Offering" world. Shared by site.css and calculator.css. */
+:root {
+  /* Palette */
+  --navy-900: #0A1F45;
+  --navy-800: #0E2A5C;   /* cover stock */
+  --navy-700: #16386F;
+  --navy-600: #24498A;
+  --sky-400: #7FA7D9;    /* secondary data, ghost cells */
+  --sky-200: #C9DAF0;
+  --sky-100: #E6EEF8;
+  --gold-500: #F2B705;   /* reserved: primary action, live numbers, section numerals */
+  --gold-600: #D9A300;
+  --gold-700: #8A6500;   /* gold text on light stock (AA) */
+  --gold-100: #FCEFC4;
+  --stock: #F4F1EA;      /* reading page stock */
+  --stock-2: #ECE7DC;
+  --paper: #FFFFFF;
+  --ink: #1A1D21;
+  --ink-2: #454B54;
+  --ink-3: #5C626B;   /* AA on stock, stock-2, sky and gold washes */
+  --rule: #D8D2C4;
+  --rule-gold: color-mix(in srgb, var(--gold-500) 70%, transparent);
+
+  /* Type */
+  --font: "Schibsted Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --fs-display: clamp(3.25rem, 9vw, 9.25rem);
+  --fs-h1: clamp(2.5rem, 5.5vw, 5rem);
+  --fs-h2: clamp(1.75rem, 3.2vw, 2.75rem);
+  --fs-h3: clamp(1.25rem, 1.8vw, 1.5rem);
+  --fs-lead: clamp(1.2rem, 1.6vw, 1.45rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.75rem;
+  --lh-tight: 0.95;
+  --lh-head: 1.08;
+  --lh-body: 1.6;
+  --track-label: 0.12em;
+
+  /* Space (8px rhythm) */
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 6rem; --s-10: 8rem;
+  --gutter: clamp(1.25rem, 3vw, 2.5rem);
+  --measure: 58ch;   /* ~75 characters per line in Schibsted Grotesk */
+  --max: 1440px;
+
+  /* Shape */
+  --r-plate: 28px;
+  --r-card: 20px;
+  --r-pill: 999px;
+  --hairline: 1px solid var(--rule);
+  --goldline: 1px solid var(--rule-gold);
+
+  /* Motion */
+  --ease-out: cubic-bezier(.19, 1, .22, 1);
+  --dur-1: 160ms; --dur-2: 320ms; --dur-3: 700ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; }
+}
